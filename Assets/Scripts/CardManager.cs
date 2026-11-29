@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 28 November 2026
+* Date: 29 November 2026
 * Description: Data for the stats of the cards that will be scanned with AR
 */
 
@@ -102,7 +102,7 @@ public class CardManager : MonoBehaviour
 
             card.damage += currentCard.damage;
             card.health += currentCard.health;
-            card.range += currentCard.range;
+            card.range += currentCard.range / 2;
             card.areaDamage |= currentCard.areaDamage;
             card.attackCooldown = Mathf.Min(currentCard.attackCooldown, mergedWithCard.attackCooldown);
             card.moveSpeed += currentCard.moveSpeed / 3;
@@ -117,7 +117,7 @@ public class CardManager : MonoBehaviour
 
             card.damage += mergedWithCard.damage;
             card.health += mergedWithCard.health;
-            card.range += mergedWithCard.range;
+            card.range += mergedWithCard.range / 2;
             card.areaDamage |= mergedWithCard.areaDamage;
             card.attackCooldown = Mathf.Min(currentCard.attackCooldown, mergedWithCard.attackCooldown);
             card.moveSpeed += mergedWithCard.moveSpeed / 3;
@@ -129,12 +129,15 @@ public class CardManager : MonoBehaviour
         return card;
     }
 
-    public void ActivateEffect(Card card)
+    public void ActivateEffect(Card card, bool isAlly)
     {
         switch(card.effect)
         {
             case EffectType.GiveMoney:
-                GameManager.instance.money += (int)card.effectValue;
+                if (isAlly)
+                    GameManager.instance.money += (int)card.effectValue;
+                else
+                    GameManager.instance.money = Mathf.Max(0, GameManager.instance.money - (int)card.effectValue); //Steals money if enemy merge
                 break;
 
             case EffectType.Heal:
@@ -157,12 +160,10 @@ public class CardManager : MonoBehaviour
         NPCUnits npc = unitObject.GetComponent<NPCUnits>();
 
         npc.Initialize(card, isAlly);
-        GameManager.instance.spawnedUnits++;
-
+        
         if (isBase)
         {
             npc.InitializeBase(true);
-            GameManager.instance.spawnedUnits--;
         }
         if (isBoss)
         {
@@ -180,7 +181,7 @@ public class Card
 
     public int damage;
     public int health;
-    public int range;
+    public float range;
     public float attackCooldown;
     public float moveSpeed;
 
@@ -309,7 +310,7 @@ public class CardDatabase
                 mergeable = new List<string>() {"B1",},
                 mergedWith = new List<string>() {},
                 effect = EffectType.AttackSpeedBoost,
-                effectValue = 0.5f,
+                effectValue = 0.3f,
                 projectileColor = Color.red
             }
         },
@@ -324,12 +325,12 @@ public class CardDatabase
                 range = 1,
                 attackCooldown = 1f,
                 moveSpeed = 1,
-                areaDamage = true,
+                areaDamage = false,
                 cost = 25,
                 mergeable = new List<string>() { "B1", "B2" },
                 mergedWith = new List<string>() {},
                 effect = EffectType.GiveMoney,
-                effectValue = 10,
+                effectValue = 20,
                 projectileColor = Color.yellow
             }
         },
@@ -345,7 +346,7 @@ public class CardDatabase
                 attackCooldown = 1f,
                 moveSpeed = 3,
                 areaDamage = false,
-                cost = 10,
+                cost = 25,
                 mergeable = new List<string>() {"U"},
                 mergedWith = new List<string>() {},
                 effect = EffectType.None,
@@ -365,7 +366,7 @@ public class CardDatabase
                 attackCooldown = 1f,
                 moveSpeed = 3,
                 areaDamage = true,
-                cost = 15,
+                cost = 25,
                 mergeable = new List<string>() {"U"},
                 mergedWith = new List<string>() {},
                 effect = EffectType.None,

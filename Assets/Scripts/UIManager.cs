@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 28 November 2026
+* Date: 29 November 2026
 * Description: UI Manager to manage UI between scenes
 */
 
@@ -8,6 +8,8 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR.ARFoundation;
+using UnityEditor.Search;
 
 public class UIManager : MonoBehaviour
 {
@@ -17,6 +19,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject accountUIParent;
     [SerializeField] GameObject gameEndScreen;
     [SerializeField] GameObject levelSelection;
+    [SerializeField] GameObject gameUI;
+    TextMeshProUGUI money;
+    TextMeshProUGUI spawnLimit;
     
 
     public static UIManager instance;
@@ -31,6 +36,12 @@ public class UIManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    void Start()
+    {
+        money = gameUI.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        spawnLimit = gameUI.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
     }
 
     public enum MenuType
@@ -58,6 +69,13 @@ public class UIManager : MonoBehaviour
                 break;
 
             case MenuType.HOME:
+                ARSession session = FindFirstObjectByType<ARSession>();
+
+                if (session != null)
+                {
+                    session.enabled = false;
+                }
+
                 homeUIParent.SetActive(true);
                 UpdateHomeScreen();
                 UpdatePlayableLevels();
@@ -155,5 +173,13 @@ public class UIManager : MonoBehaviour
                 buttonComponents[i].interactable = false;
             }
         }
+    }
+
+    public void UpdateGameUI(bool isMoney = false, bool isSpawnLimit = false)
+    {
+        if (isMoney)
+            money.text = "Money\n$" + GameManager.instance.money.ToString();
+        if (isSpawnLimit)
+            spawnLimit.text = "Units\n" + GameManager.instance.currentSpawnedUnits.ToString() + " / " + GameManager.instance.maxSpawnedUnits.ToString();
     }
 }

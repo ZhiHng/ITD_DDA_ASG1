@@ -19,6 +19,12 @@ public class NPCUnits : MonoBehaviour
     {
         card = cardData;
         isAlly = ally;
+        if (isAlly)
+        {
+            GameManager.instance.currentSpawnedUnits++;
+            GameManager.instance.totalSpawnedUnits++;
+            UIManager.instance.UpdateGameUI(false, true);
+        }
         BuildVisualModel();
     }
     
@@ -27,6 +33,9 @@ public class NPCUnits : MonoBehaviour
         if (isAllyBase)
         {
             isBase = true;
+            GameManager.instance.currentSpawnedUnits--;
+            GameManager.instance.totalSpawnedUnits--;
+            UIManager.instance.UpdateGameUI(false, true);
         }
         else
         {
@@ -51,6 +60,11 @@ public class NPCUnits : MonoBehaviour
         transform.rotation = arena.transform.rotation;
         GetComponent<BoxCollider>().size = new Vector3(0.35f, 0.01f, 0.01f);
         healthBar.color = Color.orange;
+        healthBar.transform.parent.transform.localPosition = Vector3.up * 0.05f;
+        RectTransform healthfill = healthBar.rectTransform;
+        RectTransform healthback = healthBar.transform.parent.GetChild(0).GetComponent<Image>().rectTransform;
+        healthback.sizeDelta = new Vector2(200, healthback.sizeDelta.y);
+        healthfill.sizeDelta = new Vector2(195, healthfill.sizeDelta.y);  
     }
 
     GameObject targetEnemy;
@@ -64,8 +78,8 @@ public class NPCUnits : MonoBehaviour
     Collider unitCollider;
     bool isLoaded = true;
     float aggroRange = 0.03f;
-    float mergeRange = 0.03f;
-    float mergeSpeed = 0.1f;
+    float mergeRange = 0.05f;
+    float mergeSpeed = 0.05f;
     [HideInInspector] public bool isMerging = false;
     [HideInInspector] public float maxHealth;
 
@@ -131,6 +145,7 @@ public class NPCUnits : MonoBehaviour
                 moveDirection = -ImageTracker.ArenaInstance.transform.forward;
             }
         }
+        StartCoroutine(AIUpdate());
     }
     void Update()
     {
@@ -152,13 +167,28 @@ public class NPCUnits : MonoBehaviour
         }
         else
         {
-            if (!card.id.StartsWith("B")) // Base ingredients wont check to merge
-            {
-                FindMergeableAlly();
-            }
-            FindClosestEnemy();
             transform.position += moveDirection * card.moveSpeed / 100 * Time.deltaTime;
             transform.rotation = Quaternion.LookRotation(moveDirection);
+        }
+    }
+
+    IEnumerator AIUpdate()
+    {
+        while(true)
+        {
+            if (!isMerging && !isBoss && !isBase)
+            {
+                if (!card.id.StartsWith("B"))
+                {
+                    FindMergeableAlly();
+                }
+
+                if (targetEnemy == null)
+                {
+                    FindClosestEnemy();
+                }
+            }
+            yield return new WaitForSeconds(0.2f);
         }
     }
 
@@ -234,6 +264,11 @@ public class NPCUnits : MonoBehaviour
             if (ally.isAlly != isAlly)
                 continue;
 
+            if (ally.isBase || ally.isBoss)
+            {
+                continue;
+            }
+
             if (CardManager.instance.CheckIfCardsCanMerge(card, ally.card))
             {
                 if (card.id.StartsWith("S")) //allows specials to merge with basic ingredients
@@ -243,6 +278,7 @@ public class NPCUnits : MonoBehaviour
                     isMerging = true;
                     ally.isMerging = true;
                     print(card.name + " is merging into " + ally.card.name);
+                    CardManager.instance.ActivateEffect(ally.card, isAlly);
                     StartCoroutine(MergeMovement(this, ally.transform.position, ally));
                     return;
                 }
@@ -253,6 +289,7 @@ public class NPCUnits : MonoBehaviour
                 isMerging = true;
                 ally.isMerging = true;
                 print(ally.card.name + " is merging into " + card.name);
+                CardManager.instance.ActivateEffect(card, isAlly);
                 ally.StartCoroutine(MergeMovement(ally, transform.position, this));
                 return;
             }
@@ -312,6 +349,7 @@ public class NPCUnits : MonoBehaviour
         while(Vector3.Distance(unitToDestroy.transform.position, targetLocation) > 0.001f)
         {
             unitToDestroy.transform.position = Vector3.MoveTowards(unitToDestroy.transform.position, targetLocation, mergeSpeed * Time.deltaTime);
+            mergeSpeed += 0.005f;
             yield return null;
         }
 
@@ -323,5 +361,11 @@ public class NPCUnits : MonoBehaviour
             GameManager.instance.merges++;
             
         Destroy(unitToDestroy.gameObject);
+    }
+
+    void OnDestroy()
+    {
+        if (isAlly)
+            GameManager.instance.currentSpawnedUnits--;
     }
 }

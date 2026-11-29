@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 28 November 2026
+* Date: 29 November 2026
 * Description: Game Manager to store user data locally and manage game state
 */
 
@@ -22,7 +22,8 @@ public class GameManager : MonoBehaviour
 
     //Game state variables
     public int money;
-    public int spawnedUnits;
+    public int totalSpawnedUnits;
+    public int currentSpawnedUnits;
     public int merges;
     float baseHealth;
     public int maxSpawnedUnits = 3;
@@ -38,6 +39,7 @@ public class GameManager : MonoBehaviour
         {4, new string[] {"B1", "B2", "I1", "I2", "I3", "S1", "S2"}},
     };
     Coroutine spawnEnemyCoroutine;
+    Coroutine generateMoneyCoroutine;
 
     void Awake()
     {
@@ -50,12 +52,12 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        maxSpawnedUnits += level;
     }
 
     public void GameEnd(bool isWin)
     {
         StopCoroutine(spawnEnemyCoroutine);
+        StopCoroutine(generateMoneyCoroutine);
         FindFirstObjectByType<ImageTracker>().enabled = false;
         NPCUnits[] npcScripts = FindObjectsByType<NPCUnits>(0);
         foreach (NPCUnits script in npcScripts)
@@ -73,7 +75,7 @@ public class GameManager : MonoBehaviour
                 gameLevel++;
             }
         }
-        gainedExperience += Mathf.Min(spawnedUnits * (playingLevel + 1), 10 * (playingLevel + 1));
+        gainedExperience += Mathf.Min(totalSpawnedUnits * (playingLevel + 1), 10 * (playingLevel + 1));
         experience += gainedExperience;
         int levelUp = 0;
         int levelsGained = 0;
@@ -88,20 +90,25 @@ public class GameManager : MonoBehaviour
         string levelUpString = "";
         if (levelUp != 0)
         {
-            levelUpString = "Leveled Up! + " + levelsGained + "\nNew Level: " + levelUp;
+            levelUpString = "Leveled Up! +" + levelsGained + "\nNew Level: " + levelUp;
         }
 
-        string stats = "Remaining Base Health: " + baseHealth + "\nSpawned Units: " + spawnedUnits + "\nMerges: " + merges + "\nExperience Gained: " + gainedExperience + "\n" + levelUpString;
+        string stats = "Remaining Base Health: " + Mathf.Max(0, baseHealth) + "\nSpawned Units: " + totalSpawnedUnits + "\nMerges: " + merges + "\nExperience Gained: " + gainedExperience + "\n" + levelUpString;
         UIManager.instance.ShowGameEndScreen(true, isWin, playingLevel, stats);
         UIManager.instance.UpdatePlayableLevels();
         GetComponent<FirebaseGameDatabase>().UpdateDatabase(userId, level, experience, gameLevel);
     }
-    public void GameStart(int level)
+    public void GameStart(int selectLevel)
     {
-        playingLevel = level;
+        playingLevel = selectLevel;
+        print("playing level: " + playingLevel);
+        money = 100;
+        maxSpawnedUnits += level;
+        UIManager.instance.UpdateGameUI(true);
+
         enemySpawn = ImageTracker.ArenaInstance.GetNamedChild("EnemySpawn").transform;
         CardManager.instance.SpawnUnit("B1", ImageTracker.ArenaInstance.transform.Find("AllySpawn").transform.position, true, true, false);
-        switch (level)
+        switch (selectLevel)
         {
             case 0:
                 CardManager.instance.SpawnUnit("B1", ImageTracker.ArenaInstance.transform.Find("EnemySpawn").transform.position, false, false, true);
@@ -125,7 +132,6 @@ public class GameManager : MonoBehaviour
     }
     IEnumerator SpawnEnemies(int level)
     {
-        
         string[] spawnEnemies = levelEnemies[level];
         while (true)
         {  
@@ -141,11 +147,29 @@ public class GameManager : MonoBehaviour
     IEnumerator LevelCountdown()
     {
         yield return new WaitForSeconds(3);
+        FindFirstObjectByType<ImageTracker>().isInGame = true;
         spawnEnemyCoroutine = StartCoroutine(SpawnEnemies(playingLevel));
+        generateMoneyCoroutine = StartCoroutine(GenerateMoney());
     }
 
     public int GetRequiredXP(int level)
     {
         return 100 + (level * 50);
+    }
+
+    public void SetPlayingLevel(int level)
+    {
+        playingLevel = level;
+    }
+
+    IEnumerator GenerateMoney()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(1);
+            money += 10;
+            UIManager.instance.UpdateGameUI(true);
+        }
+        
     }
 }

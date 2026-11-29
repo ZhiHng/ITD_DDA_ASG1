@@ -638,7 +638,15 @@ PrefabInstance:
       objectReference: {fileID: 6228795935228947922}
     - target: {fileID: 49916035937249199, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: GameStart
+      value: SetPlayingLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 1285162205737534816, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSize
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 1285162205737534816, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 1849631798591836488, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -678,7 +686,7 @@ PrefabInstance:
       objectReference: {fileID: 6228795935228947922}
     - target: {fileID: 2903625490972723428, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: GameStart
+      value: SetPlayingLevel
       objectReference: {fileID: 0}
     - target: {fileID: 4250975204380452082, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_IsActive
@@ -802,7 +810,11 @@ PrefabInstance:
       objectReference: {fileID: 6228795935228947922}
     - target: {fileID: 4994925323954982352, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: GameStart
+      value: SetPlayingLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5921730263140080143, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 7197428207128815241, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_IsActive
@@ -814,7 +826,7 @@ PrefabInstance:
       objectReference: {fileID: 6228795935228947922}
     - target: {fileID: 7457107242295741020, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: GameStart
+      value: SetPlayingLevel
       objectReference: {fileID: 0}
     - target: {fileID: 8415069030238375533, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_IsActive
@@ -826,7 +838,7 @@ PrefabInstance:
       objectReference: {fileID: 6228795935228947922}
     - target: {fileID: 8983222150762444195, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: GameStart
+      value: SetPlayingLevel
       objectReference: {fileID: 0}
     - target: {fileID: 9188740370075473858, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_Name

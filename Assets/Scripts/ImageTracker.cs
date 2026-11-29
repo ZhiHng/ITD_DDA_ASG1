@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 28 November 2026
+* Date: 29 November 2026
 * Description: Script for image tracking
 */
 
@@ -21,8 +21,7 @@ public class ImageTracker : MonoBehaviour
     bool arenaSpawned = false;
     [Tooltip("0: Game Scene, 1: Info Scene")]
     [SerializeField] int sceneType;
-
-    int level = 0;
+    public bool isInGame = false;
 
     void OnEnable()
     {
@@ -60,7 +59,7 @@ public class ImageTracker : MonoBehaviour
                 ArenaInstance = Instantiate(arenaPrefab, image.transform.position, image.transform.rotation);
 
                 arenaSpawned = true;
-                GameManager.instance.GameStart(level);
+                GameManager.instance.GameStart(GameManager.instance.playingLevel);
                 Debug.Log("Arena Spawned");
             }
             deployZone = ArenaInstance.transform.Find("AllySpawn").GetComponent<BoxCollider>();
@@ -74,7 +73,7 @@ public class ImageTracker : MonoBehaviour
             return;
         }
 
-        if (sceneType == 0 && deployZone == null)
+        if ((sceneType == 0 && deployZone == null) || (sceneType == 0 && !isInGame))
         {
             return;
         }
@@ -88,8 +87,12 @@ public class ImageTracker : MonoBehaviour
                 bool inDeployZone = Mathf.Abs(localPos.x) <= deployZone.size.x * 0.7f && Mathf.Abs(localPos.z) <= deployZone.size.z * 0.7f;
                 if (inDeployZone)
                 {
-                    SpawnCardUnit(imageName, image.transform.position);
-
+                    if (!SpawnCardUnit(imageName, image.transform.position))
+                    {
+                        print("Not enough money or spawn limit reached!");
+                        return;
+                    }
+                        
                     deployedCards.Add(imageName);
                 }
             }
@@ -100,8 +103,19 @@ public class ImageTracker : MonoBehaviour
         }
     }
 
-    void SpawnCardUnit(string imageName, Vector3 cardPosition)
+    bool SpawnCardUnit(string imageName, Vector3 cardPosition)
     {
+        int cardCost = CardDatabase.cards[imageName].cost;
+        if (cardCost <= GameManager.instance.money && GameManager.instance.currentSpawnedUnits < GameManager.instance.maxSpawnedUnits)
+        {
+            GameManager.instance.money -= cardCost;
+            UIManager.instance.UpdateGameUI(true);
+        }
+        else
+        {
+            return false;
+        }
+        
         Vector3 spawnPosition = new Vector3(cardPosition.x, deployZone.bounds.center.y, cardPosition.z);
         switch (imageName)
         {
@@ -159,5 +173,11 @@ public class ImageTracker : MonoBehaviour
                 );
                 break;
         }
+        return true;
+    }
+
+    void OnDestroy()
+    {
+        ArenaInstance = null;
     }
 }

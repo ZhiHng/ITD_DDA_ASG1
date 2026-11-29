@@ -419,7 +419,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ImageTracker
   trackedImageManager: {fileID: 605653663}
   arenaPrefab: {fileID: 268453151699100599, guid: ab005236acee89f48b1756c9c4df0c0b, type: 3}
-  sceneType: 0
+  sceneType: 1
+  isInGame: 0
 --- !u!4 &648407079
 Transform:
   m_ObjectHideFlags: 0
