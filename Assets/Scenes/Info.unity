@@ -419,6 +419,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ImageTracker
   trackedImageManager: {fileID: 605653663}
   arenaPrefab: {fileID: 268453151699100599, guid: ab005236acee89f48b1756c9c4df0c0b, type: 3}
+  cardInfoPrefab: {fileID: 3122250967288594908, guid: 3ae5fdce2dfe1f54da41bd1dd48eabda, type: 3}
   sceneType: 1
   isInGame: 0
 --- !u!4 &648407079
@@ -911,6 +912,23 @@ PrefabInstance:
     - target: {fileID: 4578526519697109002, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7501496293681429204, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_text
+      value: 'Scan a Speedy Sushi ingredient card to view its information.
+
+
+        Each
+        Ingredient will have stats which are active during the game.
+
+
+        Each
+        Ingredient can merge with some other ingredients and cannot merge with itself.
+        Merging ingredients or units will have certain effects.
+
+
+        Click on
+        the spawned unit preview for a fun fact about it.'
       objectReference: {fileID: 0}
     - target: {fileID: 9188740370075473858, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_Name

@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 28 November 2026
+* Date: 30 November 2026
 * Description: Script for the NPC units to move, interact, and run the game mechanics.
 */
 
@@ -365,7 +365,7 @@ public class NPCUnits : MonoBehaviour
 
     void OnDestroy()
     {
-        if (isAlly)
+        if (isAlly && !isBase)
             GameManager.instance.currentSpawnedUnits--;
     }
 }

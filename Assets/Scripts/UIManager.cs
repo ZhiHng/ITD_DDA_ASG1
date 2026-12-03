@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 29 November 2026
+* Date: 30 November 2026
 * Description: UI Manager to manage UI between scenes
 */
 
@@ -9,7 +9,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
-using UnityEditor.Search;
 
 public class UIManager : MonoBehaviour
 {
@@ -89,6 +88,8 @@ public class UIManager : MonoBehaviour
 
             case MenuType.GAME:
                 gameUIParent.SetActive(true);
+                money.gameObject.SetActive(false);
+                spawnLimit.gameObject.SetActive(false);
                 SceneManager.LoadScene("Game");
                 break;
         }
@@ -119,7 +120,7 @@ public class UIManager : MonoBehaviour
             else
                 textComponents[0].text = "Defeat";
 
-            textComponents[1].text = "Level " + level + 1;
+            textComponents[1].text = "Level " + (level + 1);
             textComponents[2].text = stats;
         }
     }
@@ -177,6 +178,8 @@ public class UIManager : MonoBehaviour
 
     public void UpdateGameUI(bool isMoney = false, bool isSpawnLimit = false)
     {
+        money.gameObject.SetActive(true);
+        spawnLimit.gameObject.SetActive(true);
         if (isMoney)
             money.text = "Money\n$" + GameManager.instance.money.ToString();
         if (isSpawnLimit)

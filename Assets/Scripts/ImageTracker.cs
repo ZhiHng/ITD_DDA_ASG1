@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 29 November 2026
+* Date: 3 December 2026
 * Description: Script for image tracking
 */
 
@@ -14,8 +14,10 @@ public class ImageTracker : MonoBehaviour
     [SerializeField] ARTrackedImageManager trackedImageManager;
 
     [SerializeField] GameObject arenaPrefab;
+    [SerializeField] GameObject cardInfoPrefab;
 
     public static GameObject ArenaInstance;
+    GameObject cardInfo;
     BoxCollider deployZone;
     HashSet<string> deployedCards = new();
     bool arenaSpawned = false;
@@ -70,6 +72,10 @@ public class ImageTracker : MonoBehaviour
         if (image.trackingState != TrackingState.Tracking)
         {
             deployedCards.Remove(imageName);
+            if (cardInfo != null)
+            {
+                Destroy(cardInfo);
+            }
             return;
         }
 
@@ -96,9 +102,11 @@ public class ImageTracker : MonoBehaviour
                     deployedCards.Add(imageName);
                 }
             }
-            else if (sceneType == 1)
+            else if (sceneType == 1 && imageName != "Arena")
             {
-                
+                cardInfo = Instantiate(cardInfoPrefab, image.transform.position, image.transform.rotation);
+                cardInfo.GetComponent<CardInformationScript>().UpdateCardInfo(imageName);
+                deployedCards.Add(imageName);
             }
         }
     }

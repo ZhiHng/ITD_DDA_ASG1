@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 29 November 2026
+* Date: 30 November 2026
 * Description: Game Manager to store user data locally and manage game state
 */
 
@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
     public int currentSpawnedUnits;
     public int merges;
     float baseHealth;
-    public int maxSpawnedUnits = 3;
+    public int maxSpawnedUnits;
     Transform enemySpawn;
     //string[] cardIds = { "B1", "B2", "I1", "I2", "I3", "S1", "S2"};
     [SerializeField] Animator countdownAnim;
@@ -58,6 +58,7 @@ public class GameManager : MonoBehaviour
     {
         StopCoroutine(spawnEnemyCoroutine);
         StopCoroutine(generateMoneyCoroutine);
+        currentSpawnedUnits = 0;
         FindFirstObjectByType<ImageTracker>().enabled = false;
         NPCUnits[] npcScripts = FindObjectsByType<NPCUnits>(0);
         foreach (NPCUnits script in npcScripts)
@@ -103,7 +104,7 @@ public class GameManager : MonoBehaviour
         playingLevel = selectLevel;
         print("playing level: " + playingLevel);
         money = 100;
-        maxSpawnedUnits += level;
+        maxSpawnedUnits = 3 + level; //3 is the base
         UIManager.instance.UpdateGameUI(true);
 
         enemySpawn = ImageTracker.ArenaInstance.GetNamedChild("EnemySpawn").transform;

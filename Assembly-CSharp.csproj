@@ -62,6 +62,7 @@
     <Compile Include="Assets\Scripts\VisualEffectScript.cs" />
     <Compile Include="Assets\Settings\Project Configuration\SceneTemplate_RotateCube.cs" />
     <Compile Include="Assets\Scripts\BillboardScript.cs" />
+    <Compile Include="Assets\Scripts\CardInformationScript.cs" />
     <Compile Include="Assets\Scripts\FirebaseGameDatabase.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\ImageTracker.cs" />
