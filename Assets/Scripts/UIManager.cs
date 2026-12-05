@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 30 November 2026
+* Date: 5 December 2026
 * Description: UI Manager to manage UI between scenes
 */
 
@@ -9,6 +9,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
+using System.Collections;
+using Unity.XR.CoreUtils;
 
 public class UIManager : MonoBehaviour
 {
@@ -21,6 +23,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject gameUI;
     TextMeshProUGUI money;
     TextMeshProUGUI spawnLimit;
+    Canvas canvas;
+    [SerializeField] GameObject messagePrefab;
+    [SerializeField] GameObject messagesParent;
+    [SerializeField] AudioClip[] audioClips;
     
 
     public static UIManager instance;
@@ -41,6 +47,7 @@ public class UIManager : MonoBehaviour
     {
         money = gameUI.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
         spawnLimit = gameUI.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+        canvas = GetComponent<Canvas>();
     }
 
     public enum MenuType
@@ -59,6 +66,11 @@ public class UIManager : MonoBehaviour
         infoUIParent.SetActive(false);
         gameUIParent.SetActive(false);
         ShowGameEndScreen(false);
+
+        foreach (Transform child in messagesParent.transform)
+        {
+            Destroy(child.gameObject);
+        }
 
         switch (menuType)
         {
@@ -88,8 +100,9 @@ public class UIManager : MonoBehaviour
 
             case MenuType.GAME:
                 gameUIParent.SetActive(true);
-                money.gameObject.SetActive(false);
-                spawnLimit.gameObject.SetActive(false);
+                gameUI.SetActive(false);
+                gameUIParent.GetNamedChild("Back").gameObject.SetActive(true);
+                gameUIParent.GetNamedChild("Help").gameObject.SetActive(true);
                 SceneManager.LoadScene("Game");
                 break;
         }
@@ -122,6 +135,10 @@ public class UIManager : MonoBehaviour
 
             textComponents[1].text = "Level " + (level + 1);
             textComponents[2].text = stats;
+
+            gameUI.SetActive(false);
+            gameUIParent.GetNamedChild("Back").gameObject.SetActive(false);
+            gameUIParent.GetNamedChild("Help").gameObject.SetActive(false);
         }
     }
 
@@ -178,11 +195,85 @@ public class UIManager : MonoBehaviour
 
     public void UpdateGameUI(bool isMoney = false, bool isSpawnLimit = false)
     {
-        money.gameObject.SetActive(true);
-        spawnLimit.gameObject.SetActive(true);
+        gameUI.SetActive(true);
         if (isMoney)
             money.text = "Money\n$" + GameManager.instance.money.ToString();
         if (isSpawnLimit)
             spawnLimit.text = "Units\n" + GameManager.instance.currentSpawnedUnits.ToString() + " / " + GameManager.instance.maxSpawnedUnits.ToString();
+    }
+
+    public enum MessageType
+    {
+        Error,
+        Warning,
+        Success
+    }
+
+    public void ShowMessage(int colorType, string text, Vector2 position, float displayTime = 1f, float fadeTime = 1f, int fontSize = 24)
+    {
+        Color color = Color.white;
+
+        switch ((MessageType)colorType)
+        {
+            case MessageType.Error:
+                color = Color.red;
+                break;
+
+            case MessageType.Warning:
+                color = Color.yellow;
+                break;
+
+            case MessageType.Success:
+                color = Color.green;
+                break;
+        }
+
+        SpawnMessage(text, color, position, displayTime, fadeTime, fontSize);
+    }
+
+    public void SpawnMessage(string text, Color color, Vector2 position, float displayTime = 1f, float fadeTime = 1f, int fontSize = 24)
+    {
+        GameObject msg = Instantiate(messagePrefab, messagesParent.transform);
+
+        TextMeshProUGUI tmp = msg.GetComponent<TextMeshProUGUI>();
+
+        tmp.text = text;
+        tmp.color = color;
+        tmp.fontSize = fontSize;
+        tmp.rectTransform.position = position;
+
+        StartCoroutine(FadeMessage(tmp, displayTime, fadeTime));
+    }
+
+    IEnumerator FadeMessage(TextMeshProUGUI text, float displayTime, float fadeDuration)
+    {
+        Color color = text.color;
+
+        yield return new WaitForSeconds(displayTime);
+
+        float timer = 0f;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+
+            color.a = Mathf.Lerp(1f, 0f, timer / fadeDuration);
+
+            text.color = color;
+
+            yield return null;
+        }
+
+        Destroy(text.gameObject);
+    }
+
+    public void QuickPlayAudioClip(int clipIndex)
+    {
+        PlayAudioClip(clipIndex, 0.3f);
+    }
+
+    public void PlayAudioClip(int clipIndex, float volume = 1f)
+    {
+        AudioSource.PlayClipAtPoint(audioClips[clipIndex], Camera.main.transform.position, volume);
     }
 }

@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 30 November 2026
+* Date: 5 December 2026
 * Description: Game Manager to store user data locally and manage game state
 */
 
@@ -56,6 +56,12 @@ public class GameManager : MonoBehaviour
 
     public void GameEnd(bool isWin)
     {
+        GameObject.FindGameObjectWithTag("AudioSource").GetComponent<AudioSource>().enabled = false;
+        if (isWin)
+            UIManager.instance.PlayAudioClip(8);
+        else
+            UIManager.instance.PlayAudioClip(9);
+
         StopCoroutine(spawnEnemyCoroutine);
         StopCoroutine(generateMoneyCoroutine);
         currentSpawnedUnits = 0;
@@ -147,7 +153,12 @@ public class GameManager : MonoBehaviour
 
     IEnumerator LevelCountdown()
     {
-        yield return new WaitForSeconds(3);
+        for (int i = 3; i > 0; i--)
+        {
+            UIManager.instance.PlayAudioClip(1);
+            yield return new WaitForSeconds(1);
+        }
+        UIManager.instance.PlayAudioClip(2);
         FindFirstObjectByType<ImageTracker>().isInGame = true;
         spawnEnemyCoroutine = StartCoroutine(SpawnEnemies(playingLevel));
         generateMoneyCoroutine = StartCoroutine(GenerateMoney());
@@ -171,6 +182,5 @@ public class GameManager : MonoBehaviour
             money += 10;
             UIManager.instance.UpdateGameUI(true);
         }
-        
     }
 }

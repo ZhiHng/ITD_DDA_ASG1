@@ -12,6 +12,7 @@ TagManager:
   - EnemyProjectile
   - SignInUpChange
   - HomeMenuChange
+  - AudioSource
   layers:
   - Default
   - TransparentFX

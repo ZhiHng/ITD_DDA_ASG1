@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 24 November 2026
+* Date: 5 December 2026
 * Description: Script for the projectiles for both ally and enemy units.
 */
 
@@ -67,6 +67,7 @@ public class ProjectileScript : MonoBehaviour
                 explosion.tag = "EnemyProjectile";
             }
         }
+        UIManager.instance.PlayAudioClip(5, 0.5f);
         Destroy(gameObject);
     }
 }

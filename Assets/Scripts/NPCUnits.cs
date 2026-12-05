@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 30 November 2026
+* Date: 5 December 2026
 * Description: Script for the NPC units to move, interact, and run the game mechanics.
 */
 
@@ -25,6 +25,7 @@ public class NPCUnits : MonoBehaviour
             GameManager.instance.totalSpawnedUnits++;
             UIManager.instance.UpdateGameUI(false, true);
         }
+        UIManager.instance.PlayAudioClip(3);
         BuildVisualModel();
     }
     
@@ -95,16 +96,26 @@ public class NPCUnits : MonoBehaviour
         {
             if (card.mergedWith.Contains("B1"))
             {
-                Instantiate(CardManager.instance.GetPrefab("B1", true), visualRoot);
+                Instantiate(CardManager.instance.GetPrefab("B1", true, true), visualRoot);
                 layer++; //Rice always bottom
             }
             if (card.mergedWith.Contains("B2"))
             {
-                Instantiate(CardManager.instance.GetPrefab("B2", true), visualRoot); //Might have a separate model for a tied up seaweed
+                Instantiate(CardManager.instance.GetPrefab("B2", true, true), visualRoot); // have a separate model for a tied up seaweed
                 //Seaweed dont really have volume
             }
         }
-        GameObject spawnedModel = Instantiate(CardManager.instance.GetPrefab(card.id, true), visualRoot);
+
+        GameObject spawnedModel;
+        if (card.mergedWith.Count != 0)
+        {
+            spawnedModel = Instantiate(CardManager.instance.GetPrefab(card.id, true, true), visualRoot);
+        }
+        else
+        {
+            spawnedModel = Instantiate(CardManager.instance.GetPrefab(card.id, true), visualRoot);
+        }
+            
         spawnedModel.transform.localPosition = Vector3.up * layer * 0.01f;
         layer++;
         if (card.mergedWith.Any(id => id.StartsWith("S")))
@@ -113,7 +124,7 @@ public class NPCUnits : MonoBehaviour
             {
                 if(id.StartsWith("S"))
                 {
-                    spawnedModel = Instantiate(CardManager.instance.GetPrefab(id, true), visualRoot);
+                    spawnedModel = Instantiate(CardManager.instance.GetPrefab(id, true, true), visualRoot);
                     spawnedModel.transform.localPosition = Vector3.up * layer * 0.01f;
                 }
             }
@@ -332,6 +343,7 @@ public class NPCUnits : MonoBehaviour
             {
                 GameManager.instance.GameEnd(false);
             }
+            UIManager.instance.PlayAudioClip(4);
             Destroy(gameObject);
         }
     }
@@ -358,7 +370,15 @@ public class NPCUnits : MonoBehaviour
         Instantiate(mergeEffect, targetLocation, Quaternion.identity);
 
         if (isAlly)
+        {
             GameManager.instance.merges++;
+            UIManager.instance.PlayAudioClip(6);
+        }
+        else
+        {
+            UIManager.instance.PlayAudioClip(7);
+        }
+            
             
         Destroy(unitToDestroy.gameObject);
     }
@@ -366,6 +386,9 @@ public class NPCUnits : MonoBehaviour
     void OnDestroy()
     {
         if (isAlly && !isBase)
+        {
             GameManager.instance.currentSpawnedUnits--;
+            UIManager.instance.UpdateGameUI(false, true);
+        }
     }
 }

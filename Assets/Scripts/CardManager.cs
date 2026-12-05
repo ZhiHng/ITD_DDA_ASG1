@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 29 November 2026
+* Date: 5 December 2026
 * Description: Data for the stats of the cards that will be scanned with AR
 */
 
@@ -38,7 +38,7 @@ public class CardManager : MonoBehaviour
         return null;
     }
 
-    public GameObject GetPrefab(string cardId, bool isGetVisual)
+    public GameObject GetPrefab(string cardId, bool isGetVisual, bool getMergedPrefab = false)
     {
         if (isGetVisual)
         {
@@ -46,7 +46,10 @@ public class CardManager : MonoBehaviour
             {
                 if (cardVisual.cardId == cardId)
                 {
-                    return cardVisual.visualPrefab;
+                    if (getMergedPrefab && cardVisual.visualPrefab.Length > 1)
+                        return cardVisual.visualPrefab[1];
+                    else
+                        return cardVisual.visualPrefab[0];
                 }
             }
 
@@ -239,7 +242,7 @@ public class CardDatabase
             new Card
             {
                 name = "Rice",
-                description = "Most basic ingredient to make sushi.",
+                description = "Also known as shari. A sushi isn't defined by the fish, but by the vinegared rice beneath it. In Japan, sushi rice is considered the heart of every sushi dish.",
                 damage = 1,
                 health = 10,
                 range = 1,
@@ -259,7 +262,7 @@ public class CardDatabase
             new Card
             {
                 name = "Seaweed",
-                description = "Also known as nori, used to wrap sushi.",
+                description = "Also known as nori, it is the crispy seaweed used to wrap maki rolls. It's one of the ingredients that helped make sushi portable and easy to eat.",
                 damage = 1,
                 health = 5,
                 range = 8,
@@ -279,7 +282,7 @@ public class CardDatabase
             new Card
             {
                 name = "Salmon",
-                description = "A popular fish used in sushi.",
+                description = "Raw salmon became popular in Japanese sushi relatively recently compared to traditional fish. Today, it's one of the world's favorite sushi toppings.",
                 damage = 3,
                 health = 10,
                 range = 1,
@@ -299,7 +302,7 @@ public class CardDatabase
             new Card
             {
                 name = "Tuna",
-                description = "Another popular fish used in sushi.",
+                description = "Tuna, especially fatty cuts like otoro, is considered one of the most prized sushi ingredients in Japan.",
                 damage = 4,
                 health = 4,
                 range = 5,
@@ -319,7 +322,7 @@ public class CardDatabase
             new Card
             {
                 name = "Egg",
-                description = "Also known as Tamago.",
+                description = "Also known as Tamago. Tamago sushi may look simple, but sushi chefs often use it to showcase their skill. A perfectly cooked tamagoyaki requires precise timing and technique.",
                 damage = 2,
                 health = 15,
                 range = 1,
@@ -339,7 +342,7 @@ public class CardDatabase
             new Card
             {
                 name = "Wasabi",
-                description = "Eaten with sushi to add spice.",
+                description = "Real wasabi comes from the wasabi plant (Eutrema japonicum). Because it's difficult to grow, many restaurants serve a substitute made with horseradish.",
                 damage = 5,
                 health = 1,
                 range = 0,
@@ -359,7 +362,7 @@ public class CardDatabase
             new Card
             {
                 name = "Soy Sauce",
-                description = "Eaten with sushi to add a salty flavor.",
+                description = "In traditional sushi etiquette, nigiri is dipped fish-side first into soy sauce to avoid soaking the rice.",
                 damage = 0,
                 health = 5,
                 range = 1,
@@ -382,5 +385,5 @@ public class CardPrefab
 {
     public string cardId;
     public GameObject prefab;
-    public GameObject visualPrefab;
+    public GameObject[] visualPrefab;
 }

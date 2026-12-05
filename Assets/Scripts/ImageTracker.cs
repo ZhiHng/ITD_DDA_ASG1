@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 3 December 2026
+* Date: 4 December 2026
 * Description: Script for image tracking
 */
 
@@ -15,11 +15,12 @@ public class ImageTracker : MonoBehaviour
 
     [SerializeField] GameObject arenaPrefab;
     [SerializeField] GameObject cardInfoPrefab;
+    [SerializeField] GameObject informationModelPrefab;
 
     public static GameObject ArenaInstance;
-    GameObject cardInfo;
     BoxCollider deployZone;
     HashSet<string> deployedCards = new();
+    Dictionary<string, GameObject[]> activeInfos = new Dictionary<string, GameObject[]>();
     bool arenaSpawned = false;
     [Tooltip("0: Game Scene, 1: Info Scene")]
     [SerializeField] int sceneType;
@@ -72,9 +73,13 @@ public class ImageTracker : MonoBehaviour
         if (image.trackingState != TrackingState.Tracking)
         {
             deployedCards.Remove(imageName);
-            if (cardInfo != null)
+            if (activeInfos.TryGetValue(imageName, out GameObject[] info))
             {
-                Destroy(cardInfo);
+                foreach (GameObject obj in info)
+                {
+                    Destroy(obj);
+                }
+                activeInfos.Remove(imageName);
             }
             return;
         }
@@ -90,7 +95,7 @@ public class ImageTracker : MonoBehaviour
             {
                 Vector3 localPos = deployZone.transform.InverseTransformPoint(image.transform.position);
 
-                bool inDeployZone = Mathf.Abs(localPos.x) <= deployZone.size.x * 0.7f && Mathf.Abs(localPos.z) <= deployZone.size.z * 0.7f;
+                bool inDeployZone = true;//Mathf.Abs(localPos.x) <= deployZone.size.x * 0.7f && Mathf.Abs(localPos.z) <= deployZone.size.z * 0.7f;
                 if (inDeployZone)
                 {
                     if (!SpawnCardUnit(imageName, image.transform.position))
@@ -104,9 +109,21 @@ public class ImageTracker : MonoBehaviour
             }
             else if (sceneType == 1 && imageName != "Arena")
             {
-                cardInfo = Instantiate(cardInfoPrefab, image.transform.position, image.transform.rotation);
-                cardInfo.GetComponent<CardInformationScript>().UpdateCardInfo(imageName);
-                deployedCards.Add(imageName);
+                if (!activeInfos.ContainsKey(imageName))
+                {
+                    Debug.Log("SPAWNED " + imageName);
+                    GameObject info = Instantiate(cardInfoPrefab, image.transform);
+                    info.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                    info.transform.localPosition = new Vector3(0, 0, -0.2f);
+                    info.GetComponent<CardInformationScript>().UpdateCardInfo(imageName);
+                    GameObject description = Instantiate(informationModelPrefab, image.transform);
+                    Instantiate(CardManager.instance.GetPrefab(imageName, true), description.transform);
+                    InformationModelScript infoScript = description.GetComponent<InformationModelScript>();
+                    infoScript.cardId = imageName;
+                    infoScript.EditDescription();
+                    activeInfos.Add(imageName, new GameObject[] { info, description });
+                    deployedCards.Add(imageName);
+                }
             }
         }
     }

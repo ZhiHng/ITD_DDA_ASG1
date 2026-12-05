@@ -41,6 +41,8 @@ public class FirebaseGameDatabase : MonoBehaviour
             if (task.IsFaulted)
             {
                 Debug.LogError("Error retrieving data from Firebase: " + task.Exception);
+                UIManager.instance.ShowMessage(0, "Error logging in, please try again later.", new Vector2(100, 100), 2f, 2f, 50);
+                UIManager.instance.PlayAudioClip(10);
             }
             else if (task.IsCompleted)
             {
@@ -93,7 +95,7 @@ public class FirebaseGameDatabase : MonoBehaviour
 
     public void UpdateDatabase(string currentUserId, int level, int experience, int gameLevel)
     {
-        if (currentUserId == "")
+        if (currentUserId == "" || currentUserId == "Guest")
             return;
 
         databaseReference.Child("users").Child(currentUserId).Child("level").SetValueAsync(level);

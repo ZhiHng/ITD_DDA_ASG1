@@ -11,7 +11,7 @@ public class CardInformationScript : MonoBehaviour
 {
     [SerializeField] GameObject cardInfoParent;
     TextMeshProUGUI[] cardInfoTexts;
-    void Start()
+    void Awake()
     {
         cardInfoTexts = cardInfoParent.GetComponentsInChildren<TextMeshProUGUI>();
     }
@@ -43,7 +43,7 @@ public class CardInformationScript : MonoBehaviour
             if (mergeCardId == "U")
             {
                 mergeable += "All";
-                return;
+                break;
             }
             mergeable += CardDatabase.cards[mergeCardId].name + "\n";
         }
@@ -57,15 +57,22 @@ public class CardInformationScript : MonoBehaviour
                 break;
 
             case EffectType.Heal:
-                effectText = "Increases health by";
+                effectText = "Increases health by ";
                 break;
+
             case EffectType.AttackSpeedBoost:
-                effectText = "Reduces attack cooldown by";
+                effectText = "Reduces attack cooldown by ";
+                break;
+
+            case EffectType.None:
+                effectText = "None";
                 break;
         }
 
         string effectValue = CardDatabase.cards[cardId].effectValue.ToString();
-        string mergeEffect = effectText + " " + effectValue;
+        string mergeEffect = effectText + effectValue;
+        if (effectText == "None")
+            mergeEffect = "None";
 
         string cardCost = "$" + CardDatabase.cards[cardId].cost.ToString();
         
