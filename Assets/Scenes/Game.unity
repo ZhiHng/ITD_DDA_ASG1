@@ -8549,6 +8549,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1629217424284832508, guid: 3031037b39d814d43aab8de20cca32fb, type: 3}
+      propertyPath: 'cardPrefabs.Array.data[1].visualPrefab.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2110197444194297071, guid: 1b5e4c6b2772259498f1dd3d722d9639, type: 3}
     - target: {fileID: 2885344624434316039, guid: 3031037b39d814d43aab8de20cca32fb, type: 3}
       propertyPath: m_Name
       value: GameManager
