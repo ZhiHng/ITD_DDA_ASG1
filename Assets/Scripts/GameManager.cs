@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 5 December 2026
+* Date: 7 December 2026
 * Description: Game Manager to store user data locally and manage game state
 */
 
@@ -22,6 +22,8 @@ public class GameManager : MonoBehaviour
 
     //Game state variables
     public int money;
+    public int totalMoneyEarned;
+    public int totalMoneySpent;
     public int totalSpawnedUnits;
     public int currentSpawnedUnits;
     public int merges;
@@ -74,12 +76,14 @@ public class GameManager : MonoBehaviour
             script.enabled = false;
         }
         int gainedExperience = 0;
+        bool isNewHighScore = false;
         if (isWin)
         {
             gainedExperience += 50 * (playingLevel + 1) + Mathf.Min(merges * (playingLevel + 1), 25 * (playingLevel + 1));
             if (playingLevel == gameLevel)
             {
                 gameLevel++;
+                isNewHighScore = true;
             }
         }
         gainedExperience += Mathf.Min(totalSpawnedUnits * (playingLevel + 1), 10 * (playingLevel + 1));
@@ -92,6 +96,7 @@ public class GameManager : MonoBehaviour
             level++;
             levelUp = level;
             levelsGained++;
+            
         }
 
         string levelUpString = "";
@@ -103,7 +108,7 @@ public class GameManager : MonoBehaviour
         string stats = "Remaining Base Health: " + Mathf.Max(0, baseHealth) + "\nSpawned Units: " + totalSpawnedUnits + "\nMerges: " + merges + "\nExperience Gained: " + gainedExperience + "\n" + levelUpString;
         UIManager.instance.ShowGameEndScreen(true, isWin, playingLevel, stats);
         UIManager.instance.UpdatePlayableLevels();
-        GetComponent<FirebaseGameDatabase>().UpdateDatabase(userId, level, experience, gameLevel);
+        GetComponent<FirebaseGameDatabase>().UpdateDatabase(userId, level, experience, gameLevel, isNewHighScore, baseHealth, totalSpawnedUnits, merges, totalMoneyEarned, totalMoneySpent, isWin);
     }
     public void GameStart(int selectLevel)
     {
@@ -181,6 +186,7 @@ public class GameManager : MonoBehaviour
             yield return new WaitForSeconds(1);
             money += 10;
             UIManager.instance.UpdateGameUI(true);
+            totalMoneyEarned += 10;
         }
     }
 }

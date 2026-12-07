@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 5 December 2026
+* Date: 7 December 2026
 * Description: Data for the stats of the cards that will be scanned with AR
 */
 
@@ -138,9 +138,14 @@ public class CardManager : MonoBehaviour
         {
             case EffectType.GiveMoney:
                 if (isAlly)
+                {
                     GameManager.instance.money += (int)card.effectValue;
+                    GameManager.instance.totalMoneyEarned += (int)card.effectValue;
+                }
                 else
+                {
                     GameManager.instance.money = Mathf.Max(0, GameManager.instance.money - (int)card.effectValue); //Steals money if enemy merge
+                }
                 break;
 
             case EffectType.Heal:

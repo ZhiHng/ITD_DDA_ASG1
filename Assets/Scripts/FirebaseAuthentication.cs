@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 5 December 2026
+* Date: 7 December 2026
 * Description: Handles authentication then calls the database to read/write user data
 */
 
@@ -83,6 +83,7 @@ public class FirebaseAuthentication : MonoBehaviour
             else if (task.IsCompleted)
             {
                 gameDatabase.WriteNewUser(task.Result.User.UserId, usernameInputField.text);
+                UIManager.instance.ShowMessage(2, "SignUp completed successfully. Please Sign in.", new Vector2(100, 100), 2f, 2f, 50);
                 Debug.Log("SignUp completed successfully. Please Sign in.");
             }
         });

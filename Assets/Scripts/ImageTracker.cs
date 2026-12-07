@@ -134,6 +134,7 @@ public class ImageTracker : MonoBehaviour
         if (cardCost <= GameManager.instance.money && GameManager.instance.currentSpawnedUnits < GameManager.instance.maxSpawnedUnits)
         {
             GameManager.instance.money -= cardCost;
+            GameManager.instance.totalMoneySpent += cardCost;
             UIManager.instance.UpdateGameUI(true);
         }
         else

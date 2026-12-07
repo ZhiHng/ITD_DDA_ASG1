@@ -26,6 +26,7 @@ public class FirebaseGameDatabase : MonoBehaviour
         string json = JsonUtility.ToJson(user);
 
         databaseReference.Child("users").Child(userId).SetRawJsonValueAsync(json);
+        databaseReference.Child("users").Child(userId).Child("accountCreationDate").SetValueAsync(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
     }
     public void ChangeUsername(string currentUserId, string newUsername)
     {
@@ -94,7 +95,7 @@ public class FirebaseGameDatabase : MonoBehaviour
         }
     }
 
-    public void UpdateDatabase(string currentUserId, int level, int experience, int gameLevel)
+    public void UpdateDatabase(string currentUserId, int level, int experience, int gameLevel, bool isNewHighScore, float baseHealth, int totalSpawnedUnits, int merges, int totalMoneyEarned, int totalMoneySpent, bool isWin)
     {
         if (currentUserId == "" || currentUserId == "Guest")
             return;
@@ -103,5 +104,97 @@ public class FirebaseGameDatabase : MonoBehaviour
         databaseReference.Child("users").Child(currentUserId).Child("experience").SetValueAsync(experience);
         databaseReference.Child("users").Child(currentUserId).Child("gameLevel").SetValueAsync(gameLevel);
         databaseReference.Child("users").Child(currentUserId).Child("lastCompletedGame").SetValueAsync(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+        databaseReference.Child("users").Child(currentUserId).Child("gamesPlayed").RunTransaction(mutableData =>
+        {
+            int currentGamesPlayed = 0;
+            if (mutableData.Value != null)
+            {
+                currentGamesPlayed = Convert.ToInt32(mutableData.Value);
+            }
+            mutableData.Value = currentGamesPlayed + 1;
+            return TransactionResult.Success(mutableData);
+        });
+        if (isNewHighScore)
+        {
+            databaseReference.Child("users").Child(currentUserId).Child("healthRemaining").RunTransaction(mutableData =>
+            {
+                int currentHighScore = 0;
+                if (mutableData.Value != null)
+                {
+                    currentHighScore = Convert.ToInt32(mutableData.Value);
+                }
+                if (baseHealth > currentHighScore)
+                {
+                    mutableData.Value = baseHealth;
+                }
+                return TransactionResult.Success(mutableData);
+            });
+        }
+        databaseReference.Child("users").Child(currentUserId).Child("totalSpawnedUnits").RunTransaction(mutableData =>
+        {
+            int currentTotalSpawnedUnits = 0;
+            if (mutableData.Value != null)
+            {
+                currentTotalSpawnedUnits = Convert.ToInt32(mutableData.Value);
+            }
+            mutableData.Value = currentTotalSpawnedUnits + totalSpawnedUnits;
+            return TransactionResult.Success(mutableData);
+        });
+        databaseReference.Child("users").Child(currentUserId).Child("totalMerges").RunTransaction(mutableData =>
+        {
+            int currentTotalMerges = 0;
+            if (mutableData.Value != null)
+            {
+                currentTotalMerges = Convert.ToInt32(mutableData.Value);
+            }
+            mutableData.Value = currentTotalMerges + merges;
+            return TransactionResult.Success(mutableData);
+        });
+        databaseReference.Child("users").Child(currentUserId).Child("totalMoneyEarned").RunTransaction(mutableData =>
+        {
+            int currentTotalMoneyEarned = 0;
+            if (mutableData.Value != null)
+            {
+                currentTotalMoneyEarned = Convert.ToInt32(mutableData.Value);
+            }
+            mutableData.Value = currentTotalMoneyEarned + totalMoneyEarned;
+            return TransactionResult.Success(mutableData);
+        });
+        databaseReference.Child("users").Child(currentUserId).Child("totalMoneySpent").RunTransaction(mutableData =>
+        {
+            int currentTotalMoneySpent = 0;
+            if (mutableData.Value != null)
+            {
+                currentTotalMoneySpent = Convert.ToInt32(mutableData.Value);
+            }
+            mutableData.Value = currentTotalMoneySpent + totalMoneySpent;
+            return TransactionResult.Success(mutableData);
+        });
+        if (isWin)
+        {
+            databaseReference.Child("users").Child(currentUserId).Child("gamesWon").RunTransaction(mutableData =>
+            {
+                int currentGamesWon = 0;
+                if (mutableData.Value != null)
+                {
+                    currentGamesWon = Convert.ToInt32(mutableData.Value);
+                }
+                mutableData.Value = currentGamesWon + 1;
+                return TransactionResult.Success(mutableData);
+            });
+        }
+        else
+        {
+            databaseReference.Child("users").Child(currentUserId).Child("gamesLost").RunTransaction(mutableData =>
+            {
+                int currentGamesLost = 0;
+                if (mutableData.Value != null)
+                {
+                    currentGamesLost = Convert.ToInt32(mutableData.Value);
+                }
+                mutableData.Value = currentGamesLost + 1;
+                return TransactionResult.Success(mutableData);
+            });
+        }
     }
 }

@@ -51,9 +51,9 @@ MonoBehaviour:
       m_GuidLow: 5083799863550357622
       m_GuidHigh: 4711045037066922127
     m_SerializedTextureGuid:
-      m_GuidLow: 4635478822819084049
-      m_GuidHigh: 11022560257640328073
+      m_GuidLow: 16700706094214355019
+      m_GuidHigh: 10595577934111822922
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
-    m_Name: I1
+    m_Name: B1
     m_Texture: {fileID: 0}
