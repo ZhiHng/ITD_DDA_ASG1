@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 5 December 2026
+* Date: 7 December 2026
 * Description: Script for the NPC units to move, interact, and run the game mechanics.
 */
 
@@ -92,21 +92,23 @@ public class NPCUnits : MonoBehaviour
         }
 
         int layer = 0;
+
+        GameObject spawnedModel;
         if (card.mergedWith.Count != 0)
         {
             if (card.mergedWith.Contains("B1"))
             {
-                Instantiate(CardManager.instance.GetPrefab("B1", true, true), visualRoot);
+                spawnedModel = Instantiate(CardManager.instance.GetPrefab("B1", true, true), visualRoot);
                 layer++; //Rice always bottom
             }
             if (card.mergedWith.Contains("B2"))
             {
-                Instantiate(CardManager.instance.GetPrefab("B2", true, true), visualRoot); // have a separate model for a tied up seaweed
+                spawnedModel = Instantiate(CardManager.instance.GetPrefab("B2", true, true), visualRoot); // have a separate model for a tied up seaweed
                 //Seaweed dont really have volume
+                spawnedModel.transform.localPosition = Vector3.up * 0.003f;
             }
         }
 
-        GameObject spawnedModel;
         if (card.mergedWith.Count != 0)
         {
             spawnedModel = Instantiate(CardManager.instance.GetPrefab(card.id, true, true), visualRoot);
@@ -116,7 +118,7 @@ public class NPCUnits : MonoBehaviour
             spawnedModel = Instantiate(CardManager.instance.GetPrefab(card.id, true), visualRoot);
         }
             
-        spawnedModel.transform.localPosition = Vector3.up * layer * 0.01f;
+        spawnedModel.transform.localPosition = Vector3.up * layer * 0.005f;
         layer++;
         if (card.mergedWith.Any(id => id.StartsWith("S")))
         {
@@ -125,7 +127,7 @@ public class NPCUnits : MonoBehaviour
                 if(id.StartsWith("S"))
                 {
                     spawnedModel = Instantiate(CardManager.instance.GetPrefab(id, true, true), visualRoot);
-                    spawnedModel.transform.localPosition = Vector3.up * layer * 0.01f;
+                    spawnedModel.transform.localPosition = Vector3.up * layer * 0.005f;
                 }
             }
         }

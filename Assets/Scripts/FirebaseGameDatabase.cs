@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 28 November 2026
+* Date: 7 December 2026
 * Description: CRUD operations for user data in Firebase Realtime Database
 */
 
@@ -8,6 +8,7 @@ using UnityEngine;
 using Firebase.Database;
 using Firebase.Extensions;
 using TMPro;
+using System;
 
 public class FirebaseGameDatabase : MonoBehaviour
 {
@@ -101,5 +102,6 @@ public class FirebaseGameDatabase : MonoBehaviour
         databaseReference.Child("users").Child(currentUserId).Child("level").SetValueAsync(level);
         databaseReference.Child("users").Child(currentUserId).Child("experience").SetValueAsync(experience);
         databaseReference.Child("users").Child(currentUserId).Child("gameLevel").SetValueAsync(gameLevel);
+        databaseReference.Child("users").Child(currentUserId).Child("lastCompletedGame").SetValueAsync(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
     }
 }

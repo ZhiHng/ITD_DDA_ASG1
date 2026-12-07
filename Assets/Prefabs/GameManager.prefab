@@ -108,7 +108,7 @@ MonoBehaviour:
   - cardId: B2
     prefab: {fileID: 4310785035270948762, guid: 82d0f73163b73774dafde1eb4c74c56e, type: 3}
     visualPrefab:
-    - {fileID: 1998265504230524325, guid: 1b5e4c6b2772259498f1dd3d722d9639, type: 3}
+    - {fileID: 2110197444194297071, guid: 1b5e4c6b2772259498f1dd3d722d9639, type: 3}
     - {fileID: 2526104077361381893, guid: 1ca2f54ea72130645977f566248ccf8a, type: 3}
   - cardId: I1
     prefab: {fileID: 326584715336610660, guid: 1895618424501f044a1c79cef32c5a53, type: 3}
@@ -129,5 +129,5 @@ MonoBehaviour:
   - cardId: S2
     prefab: {fileID: 2175146316059207614, guid: a66313ba3111f474797a770ab0aea8d8, type: 3}
     visualPrefab:
-    - {fileID: 6740475944514831187, guid: af31b4f52324d744f8a567a3b2c1640c, type: 3}
     - {fileID: 7395250187250774127, guid: e3966536f3d11d64d8c3afe8682cb158, type: 3}
+    - {fileID: 6740475944514831187, guid: af31b4f52324d744f8a567a3b2c1640c, type: 3}

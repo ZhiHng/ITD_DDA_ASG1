@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 4 December 2026
+* Date: 7 December 2026
 * Description: Script for image tracking
 */
 
@@ -95,7 +95,7 @@ public class ImageTracker : MonoBehaviour
             {
                 Vector3 localPos = deployZone.transform.InverseTransformPoint(image.transform.position);
 
-                bool inDeployZone = true;//Mathf.Abs(localPos.x) <= deployZone.size.x * 0.7f && Mathf.Abs(localPos.z) <= deployZone.size.z * 0.7f;
+                bool inDeployZone = Mathf.Abs(localPos.x) <= deployZone.size.x * 0.7f && Mathf.Abs(localPos.z) <= deployZone.size.z * 0.7f;
                 if (inDeployZone)
                 {
                     if (!SpawnCardUnit(imageName, image.transform.position))
