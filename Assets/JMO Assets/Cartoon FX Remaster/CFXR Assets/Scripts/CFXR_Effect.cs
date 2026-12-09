@@ -8,7 +8,7 @@
 
 // Use the defines below to globally disable features:
 
-// #define DISABLE_CAMERA_SHAKE
+#define DISABLE_CAMERA_SHAKE
 // #define DISABLE_LIGHTS
 // #define DISABLE_LIGHTS_LINEAR_REMAPPING
 // #define DISABLE_CLEAR_BEHAVIOR
@@ -450,7 +450,9 @@ namespace CartoonFX
 		[Tooltip("Defines an action to execute when the Particle System has completely finished playing and emitting particles.")]
 		public ClearBehavior clearBehavior = ClearBehavior.Destroy;
 		[Space]
+	#if !DISABLE_CAMERA_SHAKE
 		public CameraShake cameraShake;
+	#endif
 		[Space]
 		public AnimatedLight[] animatedLights;
 		[Tooltip("Defines which Particle System to track to trigger light fading out.\nLeave empty if not using fading out.")]

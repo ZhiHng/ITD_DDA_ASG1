@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 7 December 2026
+* Date: 9 December 2026
 * Description: Script for image tracking
 */
 
@@ -143,6 +143,7 @@ public class ImageTracker : MonoBehaviour
         }
         
         Vector3 spawnPosition = new Vector3(cardPosition.x, deployZone.bounds.center.y, cardPosition.z);
+        Instantiate(GameManager.instance.spawnEffect, spawnPosition, Quaternion.identity);
         switch (imageName)
         {
             case "B1":

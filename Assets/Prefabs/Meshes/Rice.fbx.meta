@@ -1,14 +1,9 @@
 fileFormatVersion: 2
-guid: 2696348714867c04f8bb9beeeac894c4
+guid: 3b569f593ee1b0a43a3fbd065812f298
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: StingrayPBS1
-    second: {fileID: 2100000, guid: 7d639ae2d9d001f48ab9a67b47799172, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -51,7 +46,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

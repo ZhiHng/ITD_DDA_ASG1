@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 7 December 2026
+* Date: 9 December 2026
 * Description: Script for the NPC units to move, interact, and run the game mechanics.
 */
 
@@ -83,6 +83,8 @@ public class NPCUnits : MonoBehaviour
     float mergeSpeed = 0.05f;
     [HideInInspector] public bool isMerging = false;
     [HideInInspector] public float maxHealth;
+    Animator animator;
+    bool isMoving = false;
 
     void BuildVisualModel()
     {
@@ -105,7 +107,7 @@ public class NPCUnits : MonoBehaviour
             {
                 spawnedModel = Instantiate(CardManager.instance.GetPrefab("B2", true, true), visualRoot); // have a separate model for a tied up seaweed
                 //Seaweed dont really have volume
-                spawnedModel.transform.localPosition = Vector3.up * 0.003f;
+                spawnedModel.transform.localPosition = Vector3.up * 0.004f;
             }
         }
 
@@ -118,7 +120,7 @@ public class NPCUnits : MonoBehaviour
             spawnedModel = Instantiate(CardManager.instance.GetPrefab(card.id, true), visualRoot);
         }
             
-        spawnedModel.transform.localPosition = Vector3.up * layer * 0.005f;
+        spawnedModel.transform.localPosition = Vector3.up * layer * 0.006f;
         layer++;
         if (card.mergedWith.Any(id => id.StartsWith("S")))
         {
@@ -127,7 +129,7 @@ public class NPCUnits : MonoBehaviour
                 if(id.StartsWith("S"))
                 {
                     spawnedModel = Instantiate(CardManager.instance.GetPrefab(id, true, true), visualRoot);
-                    spawnedModel.transform.localPosition = Vector3.up * layer * 0.005f;
+                    spawnedModel.transform.localPosition = Vector3.up * layer * 0.006f;
                 }
             }
         }
@@ -137,6 +139,7 @@ public class NPCUnits : MonoBehaviour
     
     void Start()
     {
+        animator = visualRoot.GetComponent<Animator>();
         maxHealth = card.health;
         healthBar.fillAmount = 1f;
         unitCollider = GetComponent<Collider>();
@@ -170,16 +173,31 @@ public class NPCUnits : MonoBehaviour
         {
             if (Vector3.Distance(transform.position, targetEnemy.transform.position) <= card.range / 100f || unitCollider.bounds.Intersects(targetEnemy.GetComponent<Collider>().bounds)) // convert range from cm to m
             {
+                if (isMoving)
+                {
+                    animator.SetBool("walk", false);
+                    isMoving = false;
+                }
                 if (isLoaded)
                     AttackEnemy();
             }
             else
             {
+                if (!isMoving)
+                {
+                    animator.SetBool("walk", true);
+                    isMoving = true;
+                }
                 MoveTowardEnemy();
             }
         }
         else
         {
+            if (!isMoving)
+            {
+                animator.SetBool("walk", true);
+                isMoving = true;
+            }
             transform.position += moveDirection * card.moveSpeed / 100 * Time.deltaTime;
             transform.rotation = Quaternion.LookRotation(moveDirection);
         }
@@ -326,6 +344,7 @@ public class NPCUnits : MonoBehaviour
         ProjectileScript projectileScript = projectile.GetComponent<ProjectileScript>();
         projectileScript.Initialize(card.projectileColor, card.areaDamage, isAlly, card.damage);
 
+        animator.SetTrigger("attack");
         isLoaded = false;
         StartCoroutine(AttackCooldown());
     }

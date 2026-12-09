@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5496871762901679675}
   - component: {fileID: 4955912523866382875}
   m_Layer: 0
-  m_Name: SalmonModel 1
+  m_Name: SalmonModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

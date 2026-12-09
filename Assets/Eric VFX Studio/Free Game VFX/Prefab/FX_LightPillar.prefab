@@ -19212,6 +19212,7 @@ GameObject:
   - component: {fileID: 6809244935188088186}
   - component: {fileID: 6847671187197783445}
   - component: {fileID: 3432646797243829960}
+  - component: {fileID: 9154611623882297497}
   m_Layer: 0
   m_Name: FX_LightPillar
   m_TagString: Untagged
@@ -24050,6 +24051,18 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &9154611623882297497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4115455537270748339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec631b1fbee60644097108a53b7059bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisualEffectScript
 --- !u!1 &6415615282701043675
 GameObject:
   m_ObjectHideFlags: 0
