@@ -49,6 +49,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47085bd0b2cc7ed4694ea6a7cb0a4214, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCUnits
+  isBoss: 0
+  isBase: 0
   isAlly: 0
   card:
     id: 
@@ -58,6 +60,7 @@ MonoBehaviour:
     health: 0
     range: 0
     attackCooldown: 0
+    moveSpeed: 0
     areaDamage: 0
     cost: 0
     mergeable: []
@@ -65,8 +68,8 @@ MonoBehaviour:
     effect: 0
     effectValue: 0
     projectileColor: {r: 0, g: 0, b: 0, a: 0}
-  deathEffect: {fileID: 2280056939768592925, guid: 3657ee2e022d14e40966f517c7595bfb, type: 3}
-  mergeEffect: {fileID: 5479139914743656249, guid: caf9b12486ef1624abaf10a66bee8403, type: 3}
+  deathEffect: {fileID: 8525990746615576120, guid: b85d21f3b8fed714bacf0c4fd50fa512, type: 3}
+  mergeEffect: {fileID: 4115455537270748339, guid: 6555300494081614fa6b6a823cca9f64, type: 3}
   projectilePrefab: {fileID: 5982895193458356501, guid: 0ce102a0a4b21e544a059d58dfc601a7, type: 3}
   healthBar: {fileID: 4499756953748172558}
   projectileSpawnPoint: {fileID: 2680799634106855691}

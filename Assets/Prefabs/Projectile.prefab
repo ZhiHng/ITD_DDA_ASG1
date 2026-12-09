@@ -161,8 +161,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileScript
   impactEffect:
-  - {fileID: 4707303082479279966, guid: fd9e06cf3da223746a5f8a4a8fc6a383, type: 3}
-  - {fileID: 6212979375720454307, guid: 2aa4c1de1a04a2449835d42d41465f3c, type: 3}
+  - {fileID: 2360655870356088562, guid: 57a776ff377f3c44e8403e2067a4d41f, type: 3}
+  - {fileID: 6263782476919498309, guid: 1fd2749f2a4056446881dce86ed70c39, type: 3}
 --- !u!114 &7683682927326771749
 MonoBehaviour:
   m_ObjectHideFlags: 0
