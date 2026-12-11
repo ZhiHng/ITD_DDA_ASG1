@@ -629,6 +629,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 6228795935228947922}
+    - target: {fileID: 965705324241313098, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1102286361892672668, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_SizeDelta.y
       value: -15

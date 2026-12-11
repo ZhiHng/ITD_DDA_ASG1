@@ -61,7 +61,7 @@ public class NPCUnits : MonoBehaviour
         transform.rotation = arena.transform.rotation;
         GetComponent<BoxCollider>().size = new Vector3(0.35f, 0.01f, 0.01f);
         healthBar.color = Color.orange;
-        healthBar.transform.parent.transform.localPosition = Vector3.up * 0.05f;
+        //healthBar.transform.parent.transform.localPosition = Vector3.up * 0.03f;
         RectTransform healthfill = healthBar.rectTransform;
         RectTransform healthback = healthBar.transform.parent.GetChild(0).GetComponent<Image>().rectTransform;
         healthback.sizeDelta = new Vector2(200, healthback.sizeDelta.y);

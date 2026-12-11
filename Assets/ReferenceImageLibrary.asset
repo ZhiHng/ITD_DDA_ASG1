@@ -28,41 +28,21 @@ MonoBehaviour:
     m_Name: Arena
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5184880927743136854
-      m_GuidHigh: 8499231677447466685
+      m_GuidLow: 4872550793852946285
+      m_GuidHigh: 17548252143226966423
     m_SerializedTextureGuid:
-      m_GuidLow: 2203660160675551853
-      m_GuidHigh: 10913717705844843866
-    m_Size: {x: 0, y: 0}
-    m_SpecifySize: 0
-    m_Name: B2
-    m_Texture: {fileID: 0}
-  - m_SerializedGuid:
-      m_GuidLow: 5578178968387625533
-      m_GuidHigh: 5031360259921421993
-    m_SerializedTextureGuid:
-      m_GuidLow: 577775714313606169
-      m_GuidHigh: 13068604946471746651
-    m_Size: {x: 0, y: 0}
-    m_SpecifySize: 0
-    m_Name: I3
-    m_Texture: {fileID: 0}
-  - m_SerializedGuid:
-      m_GuidLow: 5083799863550357622
-      m_GuidHigh: 4711045037066922127
-    m_SerializedTextureGuid:
-      m_GuidLow: 16700706094214355019
-      m_GuidHigh: 10595577934111822922
+      m_GuidLow: 4613063016567532025
+      m_GuidHigh: 5836576883758122729
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
     m_Name: B1
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 4875853090379935987
-      m_GuidHigh: 882123366992905860
+      m_GuidLow: 5327402195549008931
+      m_GuidHigh: 4292307720076537782
     m_SerializedTextureGuid:
-      m_GuidLow: 17749894177733455396
-      m_GuidHigh: 2665037872769921051
+      m_GuidLow: 10832550998490255476
+      m_GuidHigh: 8560605565832694811
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
     m_Name: I1
