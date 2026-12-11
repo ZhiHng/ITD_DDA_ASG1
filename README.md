@@ -49,27 +49,28 @@ Certain ingredients spawn at random places on the battlefield coming from the en
 - Recommended: Android | Snapdragon 8 Gen 1 / Exynos 2200 | 8GB/12GB RAM
 - Not recommended: IPhone
 
-## Limitations
-- 
-
 ## Credits
-- Car physics & controller - Ezereal
-- Trees - forst
-- Skybox - rpgwhitelock
-- Street lights - 255 pixel studios
-- Playground - ArtStudios3d
-- Terrain textures - ALP
-- Character models - Polygon Blacksmith
-- Ceiling lights - PolyKebap 
-- First person character controller - Unity Technologies
-- Walkie Talkie - nikiteev
-- Walkie Talkie Text Bubble - Vjom
-- Asian Koel Sound - Pimnapat
-- Chasing Music - RichHeard
-- Background Music - kevp888
-- Girl Scream - arjanvanhoorn0181
-- Man Scream - klankbeeld
-- People fighting - craigsmith
-- Car engine - Cmart94
-- Walkie Talkie sound - MiscPractice
-- Handcuff sound - harrypeeks
+- Cutting Board Arena - Rylae Shylna
+- Victory Sound - yokomatsuko
+- Defeat Sound - Qvantor
+- Ally Merge Sound - Qvantor
+- Enemy Merge Sound - Qvantor
+- Unit Spawn Sound - Qvantor
+- Arena Spawn Countdown Sound - JapanYoshiTheGamer
+- Arena Spawn Sound - JapanYoshiTheGamer
+- All Background Music - xDeviruchi
+- Unit Death Sound - Qvantor
+- Unit Hit Sound - Qvantor
+- UI Button Sound - KSAplay
+- Lightning Spawn VFX - Vefects
+- Light Pillar Merge VFX - Eric VFX Studio
+- Guest Chef Icon - ali344
+- BoldPixels Font - YukiPixels
+- Free Pixel Font - Tiny Worlds
+- Tuna Sushi PNG - Rinaldi Agil
+- Tamago Sushi PNG - BlackGroundMeYou Official
+- Understand Tick PNG - ChekmanDaria
+- Back Arrow PNG - icons8 (website)
+- Money PNG - Wiliarta
+- Sushi Platter PNG - Salsabila209
+- Exclamation Mark PNG - Vatrha Hidayat
