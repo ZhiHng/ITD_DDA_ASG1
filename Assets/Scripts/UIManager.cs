@@ -1,6 +1,6 @@
 /*
 * Author: Zhi hng
-* Date: 5 December 2026
+* Date: 11 December 2026
 * Description: UI Manager to manage UI between scenes
 */
 
@@ -45,8 +45,8 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        money = gameUI.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
-        spawnLimit = gameUI.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+        money = gameUI.GetComponentsInChildren<TextMeshProUGUI>()[0];
+        spawnLimit = gameUI.GetComponentsInChildren<TextMeshProUGUI>()[1];
         canvas = GetComponent<Canvas>();
     }
 
@@ -66,6 +66,9 @@ public class UIManager : MonoBehaviour
         infoUIParent.SetActive(false);
         gameUIParent.SetActive(false);
         ShowGameEndScreen(false);
+        if (GameManager.instance.levelCountdownCoroutine != null)
+            StopCoroutine(GameManager.instance.levelCountdownCoroutine);
+        GameManager.instance.levelCountdownCoroutine = null;
 
         foreach (Transform child in messagesParent.transform)
         {
@@ -197,9 +200,9 @@ public class UIManager : MonoBehaviour
     {
         gameUI.SetActive(true);
         if (isMoney)
-            money.text = "Money\n$" + GameManager.instance.money.ToString();
+            money.text = GameManager.instance.money.ToString();
         if (isSpawnLimit)
-            spawnLimit.text = "Units\n" + GameManager.instance.currentSpawnedUnits.ToString() + " / " + GameManager.instance.maxSpawnedUnits.ToString();
+            spawnLimit.text = GameManager.instance.currentSpawnedUnits.ToString() + " / " + GameManager.instance.maxSpawnedUnits.ToString();
     }
 
     public enum MessageType

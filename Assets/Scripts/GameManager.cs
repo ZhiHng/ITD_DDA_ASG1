@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     };
     Coroutine spawnEnemyCoroutine;
     Coroutine generateMoneyCoroutine;
+    [HideInInspector] public Coroutine levelCountdownCoroutine;
 
     void Awake()
     {
@@ -141,7 +142,7 @@ public class GameManager : MonoBehaviour
         }
         //Start Animation
         countdownAnim.SetTrigger("StartCountdown");
-        StartCoroutine(LevelCountdown());
+        levelCountdownCoroutine = StartCoroutine(LevelCountdown());
     }
     IEnumerator SpawnEnemies(int level)
     {
