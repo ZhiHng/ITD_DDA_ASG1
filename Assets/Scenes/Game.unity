@@ -8618,17 +8618,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3031037b39d814d43aab8de20cca32fb, type: 3}
---- !u!114 &6228795935228947922 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6969356752594743840, guid: 3031037b39d814d43aab8de20cca32fb, type: 3}
-  m_PrefabInstance: {fileID: 6228795935228947921}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91cc2f88265daae4483fe685fb827db6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1001 &8125528244411619094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8754,18 +8743,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 49916035937249199, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 6228795935228947922}
-    - target: {fileID: 2431118592815722928, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_IsActive
-      value: 0
+    - target: {fileID: 1188034490480307911, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSize
+      value: 200
       objectReference: {fileID: 0}
-    - target: {fileID: 2903625490972723428, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 6228795935228947922}
+    - target: {fileID: 1188034490480307911, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 4578526519697109002, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -8846,30 +8831,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4994925323954982352, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 6228795935228947922}
-    - target: {fileID: 5202303083655876359, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 20
+    - target: {fileID: 6484794121466832212, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSize
+      value: 200
       objectReference: {fileID: 0}
-    - target: {fileID: 7197428207128815241, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_IsActive
-      value: 0
+    - target: {fileID: 6484794121466832212, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 200
       objectReference: {fileID: 0}
-    - target: {fileID: 7457107242295741020, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 6228795935228947922}
-    - target: {fileID: 8415069030238375533, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+    - target: {fileID: 7024798952873338986, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSize
+      value: 200
       objectReference: {fileID: 0}
-    - target: {fileID: 8983222150762444195, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 6228795935228947922}
+    - target: {fileID: 7024798952873338986, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416401923459841788, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSize
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416401923459841788, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 9188740370075473858, guid: eedf53a39ff249549bd4a214d82f8629, type: 3}
       propertyPath: m_Name
       value: UIManager

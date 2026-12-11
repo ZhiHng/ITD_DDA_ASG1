@@ -143,7 +143,7 @@ public class ImageTracker : MonoBehaviour
         }
         
         Vector3 spawnPosition = new Vector3(cardPosition.x, deployZone.bounds.center.y, cardPosition.z);
-        Instantiate(GameManager.instance.spawnEffect, spawnPosition, Quaternion.identity);
+        Instantiate(GameManager.instance.spawnEffect[0], spawnPosition, Quaternion.identity);
         switch (imageName)
         {
             case "B1":

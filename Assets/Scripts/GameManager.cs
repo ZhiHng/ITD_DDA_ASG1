@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
     public int merges;
     float baseHealth;
     public int maxSpawnedUnits;
-    public GameObject spawnEffect;
+    public GameObject[] spawnEffect;
     Transform enemySpawn;
     //string[] cardIds = { "B1", "B2", "I1", "I2", "I3", "S1", "S2"};
     [SerializeField] Animator countdownAnim;
@@ -153,7 +153,7 @@ public class GameManager : MonoBehaviour
             {
                 yield return new WaitForSeconds(Mathf.Max(0.1f, Random.Range(5-level, 7-level)));
                 Vector3 spawnPos = enemySpawn.position + enemySpawn.right * Random.Range(-0.175f, 0.175f);
-                Instantiate(spawnEffect, spawnPos, Quaternion.identity);
+                Instantiate(spawnEffect[1], spawnPos, Quaternion.identity);
                 CardManager.instance.SpawnUnit(unit, spawnPos, false);
             }
         }
