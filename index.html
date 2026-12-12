@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17233b">
+  <title>Speedy Sushi | Leaderboards</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Speedy Sushi home">
+        <span class="brand-mark">寿</span>
+        <span>SPEEDY SUSHI</span>
+      </a>
+      <span class="live-indicator"><span class="live-dot"></span> LIVE RANKINGS</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">PLAYER STATISTICS</p>
+          <h1>THE <span>LEADERBOARDS</span></h1>
+          <p class="hero-description">See who's climbing the ranks, earning the most, and building the biggest sushi army.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="pixel-sushi">🍣</div>
+          <div class="pixel-spark">✦</div>
+          <div class="hero-level">TOP<br>PLAYERS</div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Community statistics">
+        <div class="summary-stat"><span class="stat-label">PLAYERS</span><strong id="player-count">—</strong></div>
+        <div class="summary-stat"><span class="stat-label">GAMES PLAYED</span><strong id="games-count">—</strong></div>
+        <div class="summary-stat"><span class="stat-label">TOTAL WINS</span><strong id="wins-count">—</strong></div>
+        <div class="summary-stat"><span class="stat-label">LAST UPDATED</span><strong id="updated-at">—</strong></div>
+      </section>
+
+      <section class="leaderboard-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE HALL OF FAME</p>
+            <h2>PLAYER RANKINGS</h2>
+          </div>
+          <label class="category-control">
+            <span>RANK BY</span>
+            <select id="category-select">
+              <option value="highScore">High score</option>
+              <option value="level">Player level</option>
+              <option value="gamesWon">Games won</option>
+              <option value="gamesPlayed">Games played</option>
+              <option value="gamesLost">Games lost</option>
+              <option value="totalMerges">Units merged</option>
+              <option value="totalSpawnedUnits">Units spawned</option>
+              <option value="totalMoneyEarned">Money earned</option>
+              <option value="totalMoneySpent">Money spent</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="board-card">
+          <div class="board-caption">
+            <div><span class="crown">♛</span><span id="board-title">HIGH SCORE</span></div>
+            <span id="player-total" class="player-total">0 PLAYERS</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="rank-col">RANK</th>
+                  <th>PLAYER</th>
+                  <th id="score-heading" class="score-col">STAGE / HP LEFT</th>
+                  <th class="date-col">ACCOUNT CREATED</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body">
+                <tr><td colspan="4" class="message-cell">Connecting to the sushi network...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="board-footer">
+            <span>RANKINGS UPDATE AUTOMATICALLY</span>
+            <span id="connection-status">CONNECTING...</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span class="footer-logo">寿 SPEEDY SUSHI</span>
+        <span>KEEP MERGING. KEEP CLIMBING.</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
