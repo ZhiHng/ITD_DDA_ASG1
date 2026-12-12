@@ -47,3 +47,73 @@ MonoBehaviour:
     m_SpecifySize: 0
     m_Name: I1
     m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4751856000174889700
+      m_GuidHigh: 17005899626571810447
+    m_SerializedTextureGuid:
+      m_GuidLow: 16700706094214355019
+      m_GuidHigh: 10595577934111822922
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: B1
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5680082585290207992
+      m_GuidHigh: 3319120625061242242
+    m_SerializedTextureGuid:
+      m_GuidLow: 2203660160675551853
+      m_GuidHigh: 10913717705844843866
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: B2
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5416771300350660651
+      m_GuidHigh: 13960449976629328555
+    m_SerializedTextureGuid:
+      m_GuidLow: 17749894177733455396
+      m_GuidHigh: 2665037872769921051
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: I1
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5224414423528689241
+      m_GuidHigh: 10058499645221632681
+    m_SerializedTextureGuid:
+      m_GuidLow: 3784190730356695095
+      m_GuidHigh: 5479585486018405530
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: I2
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5286673927791764564
+      m_GuidHigh: 13720007439352038305
+    m_SerializedTextureGuid:
+      m_GuidLow: 577775714313606169
+      m_GuidHigh: 13068604946471746651
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: I3
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5321540466590772650
+      m_GuidHigh: 11337582287037989054
+    m_SerializedTextureGuid:
+      m_GuidLow: 17560781932554402525
+      m_GuidHigh: 11838653949620506728
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: S1
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5598976480547186382
+      m_GuidHigh: 14555974623224504201
+    m_SerializedTextureGuid:
+      m_GuidLow: 14354288132019692771
+      m_GuidHigh: 5425900843733475323
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: S2
+    m_Texture: {fileID: 0}
