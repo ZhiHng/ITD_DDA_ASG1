@@ -111,3 +111,4 @@ Certain ingredients spawn at random places on the battlefield coming from the en
 - Money PNG - Wiliarta
 - Sushi Platter PNG - Salsabila209
 - Exclamation Mark PNG - Vatrha Hidayat
+- Texture Map for Sushi - BukkBeak
